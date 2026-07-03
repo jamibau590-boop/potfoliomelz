@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Portfolio Professional - Neo Brutalism Modern 2026" />
+<meta name="keywords" content="portfolio, web developer, neo brutalism, frontend, designer" />
+<meta name="author" content="Your Name" />
+<!-- Open Graph -->
+<meta property="og:title" content="Portfolio Premium 2026" />
+<meta property="og:description" content="Portfolio Neo Brutalism modern & professional" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://picsum.photos/1200/630" />
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Portfolio Premium 2026" />
+<meta name="twitter:description" content="Portfolio Neo Brutalism modern & professional" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%A5%3C/text%3E%3C/svg%3E" />
+<title>Portfolio Premium — Neo Brutalism 2026</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Archivo+Black&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+<!-- AOS -->
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+<style>
+/* ============================
+   RESET & BASE
+============================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Space Grotesk',sans-serif;
+  background:#f4f1ea;
+  color:#0a0a0a;
+  overflow-x:hidden;
+  line-height:1.6;
+  cursor:none;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:none;border:none;background:none}
+
+/* ============================
+   DESIGN TOKENS
+============================ */
+:root{
+  --bg:#f4f1ea;
+  --ink:#0a0a0a;
+  --paper:#ffffff;
+  --yellow:#ffd60a;
+  --blue:#3d5afe;
+  --red:#ff3b30;
+  --green:#00c853;
+  --pink:#ff4fa3;
+  --shadow: 6px 6px 0 #0a0a0a;
+  --shadow-lg: 10px 10px 0 #0a0a0a;
+  --shadow-xl: 14px 14px 0 #0a0a0a;
+  --radius: 22px;
+  --radius-sm: 14px;
+  --border: 4px solid #0a0a0a;
+  --border-thick: 6px solid #0a0a0a;
+  --ease: cubic-bezier(.2,.9,.25,1);
+}
+
+/* ============================
+   NOISE + GRID BACKGROUND
+============================ */
+.bg-fx{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+.bg-grid{position:absolute;inset:0;background-image:
+  linear-gradient(#0a0a0a12 1px,transparent 1px),
+  linear-gradient(90deg,#0a0a0a12 1px,transparent 1px);
+  background-size:40px 40px;mask-image:radial-gradient(circle at center,black 55%,transparent 90%)}
+.bg-noise{position:absolute;inset:0;opacity:.06;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.blob{position:absolute;filter:blur(80px);opacity:.55;border-radius:50%}
+.blob.b1{width:520px;height:520px;background:var(--yellow);top:-160px;left:-140px}
+.blob.b2{width:480px;height:480px;background:var(--blue);bottom:-160px;right:-160px}
+.blob.b3{width:380px;height:380px;background:var(--pink);top:40%;left:60%}
+
+/* Floating shapes */
+.floating-shape{position:fixed;border:var(--border);background:var(--paper);z-index:-1;box-shadow:var(--shadow);pointer-events:none}
+.fs-1{width:70px;height:70px;top:15%;left:8%;background:var(--yellow);border-radius:16px;animation:float 8s ease-in-out infinite}
+.fs-2{width:50px;height:50px;top:30%;right:10%;background:var(--red);border-radius:50%;animation:float 10s ease-in-out infinite reverse}
+.fs-3{width:60px;height:60px;bottom:20%;left:12%;background:var(--blue);animation:float 12s ease-in-out infinite}
+.fs-4{width:44px;height:44px;bottom:30%;right:15%;background:var(--green);border-radius:50%;animation:float 9s ease-in-out infinite reverse}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-30px) rotate(15deg)}}
+
+/* ============================
+   CUSTOM CURSOR
+============================ */
+.cursor,.cursor-dot{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:50%;transition:transform .18s var(--ease),background .2s,width .2s,height .2s}
+.cursor{width:34px;height:34px;border:2px solid var(--ink);transform:translate(-50%,-50%);mix-blend-mode:difference;background:transparent}
+.cursor-dot{width:8px;height:8px;background:var(--ink);transform:translate(-50%,-50%)}
+.cursor.hovered{width:60px;height:60px;background:var(--yellow);border-color:var(--ink)}
+@media (max-width:768px){.cursor,.cursor-dot{display:none}body,button,a{cursor:auto}}
+
+/* Mouse light */
+.mouse-light{position:fixed;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,10,.25),transparent 70%);pointer-events:none;z-index:-1;transform:translate(-50%,-50%);transition:opacity .4s}
+
+/* ============================
+   PRELOADER
+============================ */
+#preloader{position:fixed;inset:0;background:var(--ink);color:var(--yellow);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10000;transition:opacity .6s,visibility .6s}
+#preloader.hidden{opacity:0;visibility:hidden}
+.pre-logo{font-family:'Archivo Black';font-size:clamp(3rem,10vw,7rem);letter-spacing:-2px;line-height:1}
+.pre-bar{margin-top:24px;width:min(320px,70vw);height:14px;background:#222;border:2px solid var(--yellow);border-radius:10px;overflow:hidden}
+.pre-fill{height:100%;width:0%;background:var(--yellow);transition:width .2s linear}
+.pre-percent{margin-top:10px;font-family:'JetBrains Mono';font-size:14px;color:#fff}
+
+/* ============================
+   SCROLL PROGRESS
+============================ */
+#scroll-progress{position:fixed;top:0;left:0;height:5px;width:0;background:var(--red);z-index:9998;transition:width .1s linear}
+
+/* ============================
+   NAVBAR
+============================ */
+.nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:100;background:var(--paper);border:var(--border);border-radius:100px;box-shadow:var(--shadow);padding:10px 14px;display:flex;align-items:center;gap:8px;transition:transform .4s var(--ease),opacity .4s,top .3s}
+.nav.hidden{transform:translate(-50%,-160%)}
+.nav-brand{font-family:'Archivo Black';padding:6px 14px;background:var(--yellow);border:2px solid var(--ink);border-radius:100px;font-size:14px;letter-spacing:.5px}
+.nav-links{display:flex;gap:4px}
+.nav-links a{padding:8px 14px;border-radius:100px;font-weight:600;font-size:14px;position:relative;transition:background .3s,color .3s}
+.nav-links a:hover,.nav-links a.active{background:var(--ink);color:var(--yellow)}
+.nav-burger{display:none;padding:8px 12px;background:var(--ink);color:var(--yellow);border-radius:100px}
+@media (max-width:820px){
+  .nav-links{position:absolute;top:calc(100% + 14px);left:0;right:0;background:var(--paper);border:var(--border);border-radius:22px;flex-direction:column;padding:12px;box-shadow:var(--shadow);gap:6px;opacity:0;visibility:hidden;transform:translateY(-10px);transition:.3s}
+  .nav-links.open{opacity:1;visibility:visible;transform:none}
+  .nav-burger{display:block}
+}
+
+/* ============================
+   LAYOUT
+============================ */
+section{padding:120px 24px;position:relative}
+.container{max-width:1200px;margin:0 auto}
+.eyebrow{display:inline-block;font-family:'JetBrains Mono';font-size:12px;background:var(--ink);color:var(--yellow);padding:6px 12px;border-radius:100px;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px}
+.section-title{font-family:'Archivo Black';font-size:clamp(2.2rem,5vw,4rem);line-height:1;letter-spacing:-1.5px;margin-bottom:16px}
+.section-sub{font-size:1.05rem;color:#333;max-width:640px;margin-bottom:60px}
+
+/* ============================
+   BUTTONS
+============================ */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border:var(--border);border-radius:100px;font-weight:700;font-size:15px;background:var(--paper);box-shadow:var(--shadow);transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .3s;position:relative;overflow:hidden}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.btn-primary{background:var(--yellow)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-red{background:var(--red);color:#fff}
+.btn-dark{background:var(--ink);color:var(--yellow)}
+.btn .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:ripple .6s linear;pointer-events:none}
+@keyframes ripple{to{transform:scale(4);opacity:0}}
+
+/* ============================
+   HERO
+============================ */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:140px;padding-bottom:80px}
+.hero-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:60px;align-items:center}
+.hero h1{font-family:'Archivo Black';font-size:clamp(2.8rem,7vw,6rem);line-height:.95;letter-spacing:-3px}
+.hero h1 .accent{background:var(--yellow);padding:0 14px;border:var(--border);border-radius:18px;display:inline-block;box-shadow:var(--shadow);transform:rotate(-2deg)}
+.hero .typed-wrap{margin-top:24px;font-family:'JetBrains Mono';font-size:clamp(1rem,2vw,1.4rem);color:#111}
+.hero .typed-wrap::before{content:'> ';color:var(--red)}
+.hero-desc{margin-top:22px;font-size:1.05rem;max-width:560px;color:#222}
+.hero-cta{margin-top:34px;display:flex;flex-wrap:wrap;gap:14px}
+.hero-visual{position:relative;height:440px;display:flex;align-items:center;justify-content:center}
+.hero-card{width:280px;height:340px;background:var(--paper);border:var(--border-thick);border-radius:28px;box-shadow:var(--shadow-xl);overflow:hidden;position:relative;transform:rotate(-4deg);transition:transform .4s var(--ease)}
+.hero-card:hover{transform:rotate(0) scale(1.03)}
+.hero-card::before{content:"";position:absolute;top:0;left:-30%;width:60%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.4),transparent);animation:shine 3s infinite}
+@keyframes shine{to{left:130%}}
+.hero-card img{width:100%;height:100%;object-fit:cover}
+.hero-badge{position:absolute;background:var(--paper);border:var(--border);border-radius:100px;padding:10px 16px;box-shadow:var(--shadow);font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px}
+.hero-badge i{color:var(--red)}
+.hb-1{top:8%;right:-4%;background:var(--yellow);animation:float 6s ease-in-out infinite}
+.hb-2{bottom:12%;left:-8%;background:var(--blue);color:#fff;animation:float 7s ease-in-out infinite reverse}
+.hb-3{bottom:-4%;right:6%;background:var(--red);color:#fff;animation:float 8s ease-in-out infinite}
+
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;text-align:center}
+  .hero-desc{margin:22px auto 0}
+  .hero-cta{justify-content:center}
+  .hero-visual{height:360px}
+}
+
+/* ============================
+   ABOUT
+============================ */
+.about-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:50px;align-items:start}
+.about-photo{background:var(--paper);border:var(--border-thick);border-radius:24px;box-shadow:var(--shadow-xl);overflow:hidden;aspect-ratio:1/1.15;position:relative}
+.about-photo img{width:100%;height:100%;object-fit:cover}
+.about-photo .tag{position:absolute;bottom:16px;left:16px;background:var(--yellow);border:var(--border);padding:8px 14px;border-radius:100px;font-weight:700;font-size:13px}
+.info-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.info-card{background:var(--paper);border:var(--border);border-radius:var(--radius-sm);box-shadow:var(--shadow);padding:18px;text-align:center;transition:transform .3s var(--ease)}
+.info-card:hover{transform:translate(-3px,-3px)}
+.info-card .num{font-family:'Archivo Black';font-size:1.8rem}
+.info-card .lbl{font-size:12px;color:#444;text-transform:uppercase;letter-spacing:1px}
+.timeline{margin-top:30px;position:relative;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:4px;background:var(--ink);border-radius:4px}
+.tl-item{position:relative;padding:16px 20px;background:var(--paper);border:var(--border);border-radius:var(--radius-sm);box-shadow:var(--shadow);margin-bottom:16px}
+.tl-item::before{content:"";position:absolute;left:-27px;top:22px;width:16px;height:16px;background:var(--yellow);border:3px solid var(--ink);border-radius:50%}
+.tl-year{font-family:'JetBrains Mono';font-size:12px;background:var(--ink);color:var(--yellow);padding:3px 10px;border-radius:100px;display:inline-block;margin-bottom:6px}
+.tl-title{font-weight:700}
+@media (max-width:820px){.about-grid{grid-template-columns:1fr}.info-cards{grid-template-columns:repeat(3,1fr)}}
+
+/* ============================
+   SKILLS
+============================ */
+.skills-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:start}
+.skill-list{display:flex;flex-direction:column;gap:18px}
+.skill{background:var(--paper);border:var(--border);border-radius:var(--radius-sm);box-shadow:var(--shadow);padding:18px 20px;transition:transform .3s var(--ease)}
+.skill:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+.skill-head{display:flex;justify-content:space-between;margin-bottom:10px;font-weight:700}
+.skill-bar{height:16px;background:#eee;border:2px solid var(--ink);border-radius:100px;overflow:hidden;position:relative}
+.skill-fill{height:100%;width:0;background:var(--yellow);border-right:2px solid var(--ink);transition:width 1.4s var(--ease)}
+.skill:nth-child(3n) .skill-fill{background:var(--blue)}
+.skill:nth-child(3n+1) .skill-fill{background:var(--red)}
+.circular-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.circular{background:var(--paper);border:var(--border);border-radius:var(--radius-sm);box-shadow:var(--shadow);padding:20px;text-align:center;transition:transform .3s}
+.circular:hover{transform:translateY(-4px)}
+.circular svg{width:110px;height:110px;transform:rotate(-90deg)}
+.circular svg circle{fill:none;stroke-width:12}
+.circular svg .bg-c{stroke:#eee}
+.circular svg .fg-c{stroke:var(--blue);stroke-linecap:round;stroke-dasharray:283;stroke-dashoffset:283;transition:stroke-dashoffset 1.4s var(--ease)}
+.circular .num{font-family:'Archivo Black';font-size:1.4rem;margin-top:-70px;position:relative;z-index:1}
+.circular .lbl{margin-top:14px;font-weight:700;font-size:14px}
+@media (max-width:820px){.skills-grid{grid-template-columns:1fr}}
+
+/* ============================
+   PORTFOLIO
+============================ */
+.filter-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+.filter-btn{padding:10px 18px;border:var(--border);border-radius:100px;background:var(--paper);font-weight:700;box-shadow:4px 4px 0 var(--ink);transition:.25s var(--ease)}
+.filter-btn:hover{transform:translate(-2px,-2px)}
+.filter-btn.active{background:var(--ink);color:var(--yellow)}
+.portfolio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+.port-card{background:var(--paper);border:var(--border-thick);border-radius:24px;box-shadow:var(--shadow-lg);overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s;transform-style:preserve-3d}
+.port-card:hover{box-shadow:14px 14px 0 var(--ink)}
+.port-img{aspect-ratio:16/10;background:#eee;overflow:hidden;border-bottom:var(--border)}
+.port-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.port-card:hover .port-img img{transform:scale(1.08)}
+.port-body{padding:20px}
+.port-cat{display:inline-block;background:var(--yellow);border:2px solid var(--ink);padding:4px 12px;border-radius:100px;font-size:12px;font-weight:700;margin-bottom:10px}
+.port-title{font-family:'Archivo Black';font-size:1.3rem;margin-bottom:6px}
+.port-desc{font-size:.95rem;color:#333;margin-bottom:14px}
+.port-tech{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.port-tech span{background:#f0ede5;border:1.5px solid var(--ink);padding:3px 10px;border-radius:100px;font-size:11px;font-weight:600;font-family:'JetBrains Mono'}
+.port-actions{display:flex;gap:10px}
+.port-actions .btn{padding:10px 16px;font-size:13px;box-shadow:4px 4px 0 var(--ink)}
+.port-actions .btn:hover{box-shadow:6px 6px 0 var(--ink)}
+
+/* ============================
+   SERVICES
+============================ */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+.service-card{background:var(--paper);border:var(--border);border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:26px;transition:transform .35s var(--ease),background .3s}
+.service-card:hover{transform:translate(-4px,-4px);background:var(--yellow)}
+.service-icon{width:60px;height:60px;background:var(--ink);color:var(--yellow);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:16px;transition:transform .3s}
+.service-card:hover .service-icon{transform:rotate(-8deg) scale(1.1)}
+.service-card h3{font-family:'Archivo Black';font-size:1.2rem;margin-bottom:8px}
+
+/* ============================
+   TESTIMONIALS
+============================ */
+.slider{position:relative;background:var(--paper);border:var(--border-thick);border-radius:var(--radius);box-shadow:var(--shadow-xl);padding:40px;overflow:hidden}
+.slides{display:flex;transition:transform .6s var(--ease)}
+.slide{min-width:100%;padding:10px 20px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.slide .quote{font-size:1.2rem;font-style:italic;max-width:720px;margin-bottom:22px;line-height:1.5}
+.slide img{width:70px;height:70px;border-radius:50%;border:3px solid var(--ink);object-fit:cover;margin-bottom:10px}
+.slide .name{font-weight:700}
+.slide .role{font-size:13px;color:#555}
+.slider-ctrl{display:flex;justify-content:center;gap:14px;margin-top:22px}
+.slider-ctrl button{width:44px;height:44px;background:var(--yellow);border:var(--border);border-radius:50%;box-shadow:4px 4px 0 var(--ink);transition:.25s}
+.slider-ctrl button:hover{transform:translate(-2px,-2px)}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.dot{width:12px;height:12px;background:#ddd;border:2px solid var(--ink);border-radius:50%;cursor:none;transition:background .3s}
+.dot.active{background:var(--red)}
+
+/* ============================
+   CONTACT
+============================ */
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:40px}
+.contact-info{background:var(--ink);color:var(--paper);border:var(--border);border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:34px}
+.contact-info h3{font-family:'Archivo Black';font-size:1.6rem;margin-bottom:14px;color:var(--yellow)}
+.contact-info .ci-item{display:flex;gap:12px;align-items:center;margin-top:16px;font-size:.95rem}
+.contact-info .ci-item i{width:38px;height:38px;background:var(--yellow);color:var(--ink);border-radius:12px;display:flex;align-items:center;justify-content:center}
+.form{background:var(--paper);border:var(--border);border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:30px;display:flex;flex-direction:column;gap:16px}
+.form label{font-weight:700;font-size:14px;margin-bottom:6px;display:block}
+.form input,.form textarea{width:100%;padding:14px 16px;border:var(--border);border-radius:14px;font-family:inherit;font-size:15px;background:#faf7f0;transition:.3s;outline:none}
+.form input:focus,.form textarea:focus{background:#fff;box-shadow:4px 4px 0 var(--ink);transform:translate(-2px,-2px)}
+.form textarea{resize:vertical;min-height:130px}
+.form .err{color:var(--red);font-size:12px;margin-top:4px;display:none}
+.form .err.show{display:block}
+.form-msg{padding:12px;border-radius:12px;background:var(--green);color:#fff;font-weight:700;text-align:center;display:none}
+.form-msg.show{display:block}
+@media (max-width:820px){.contact-grid{grid-template-columns:1fr}}
+
+/* ============================
+   FOOTER
+============================ */
+footer{background:var(--ink);color:#eee;padding:60px 24px 30px;border-top:var(--border-thick);margin-top:60px}
+.footer-inner{max-width:1200px;margin:0 auto;text-align:center}
+.social{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.social a{width:52px;height:52px;background:var(--paper);color:var(--ink);border:3px solid var(--yellow);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;transition:.3s var(--ease)}
+.social a:hover{transform:translate(-3px,-3px);background:var(--yellow);box-shadow:5px 5px 0 var(--yellow)}
+.footer-inner p{font-size:14px;color:#aaa}
+
+/* ============================
+   BACK TO TOP
+============================ */
+#back-top{position:fixed;bottom:24px;right:24px;width:54px;height:54px;background:var(--yellow);border:var(--border);border-radius:50%;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;font-size:1.1rem;z-index:90;opacity:0;visibility:hidden;transition:.3s var(--ease)}
+#back-top.show{opacity:1;visibility:visible}
+#back-top:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+
+/* Reduce motion */
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- =============== PRELOADER =============== -->
+<div id="preloader">
+  <div class="pre-logo">LOADING</div>
+  <div class="pre-bar"><div class="pre-fill" id="preFill"></div></div>
+  <div class="pre-percent" id="prePercent">0%</div>
+</div>
+
+<!-- =============== BACKGROUND FX =============== -->
+<div class="bg-fx" aria-hidden="true">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="bg-grid"></div>
+  <div class="bg-noise"></div>
+</div>
+<div class="floating-shape fs-1" data-parallax="0.05"></div>
+<div class="floating-shape fs-2" data-parallax="0.08"></div>
+<div class="floating-shape fs-3" data-parallax="0.06"></div>
+<div class="floating-shape fs-4" data-parallax="0.1"></div>
+<div class="mouse-light" id="mouseLight"></div>
+
+<!-- =============== CURSOR =============== -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- =============== SCROLL PROGRESS =============== -->
+<div id="scroll-progress"></div>
+
+<!-- =============== NAVBAR =============== -->
+<nav class="nav" id="nav">
+  <div class="nav-brand" id="navBrand">PORT.</div>
+  <div class="nav-links" id="navLinks">
+    <a href="#home" class="active">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#services">Services</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="nav-burger" id="navBurger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+</nav>
+
+<!-- =============== HERO =============== -->
+<section id="home" class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow" data-aos="fade-down">❐ Melzz ❏</span>
+      <h1 data-aos="fade-up">
+        Hi, I'm <span class="accent" id="heroName">Your Name</span><br/>
+        Creative <span style="color:var(--red)">Developer</span> & Designer
+      </h1>
+      <div class="typed-wrap" data-aos="fade-up" data-aos-delay="150">
+        <span id="typed"></span>
+      </div>
+      <p class="hero-desc" id="heroBio" data-aos="fade-up" data-aos-delay="250">
+        Membangun pengalaman digital yang berani, fungsional, dan indah.
+      </p>
+      <div class="hero-cta" data-aos="fade-up" data-aos-delay="350">
+        <a href="#about" class="btn btn-primary magnetic"><i class="fa-solid fa-user"></i> About Me</a>
+        <a href="#portfolio" class="btn btn-blue magnetic"><i class="fa-solid fa-folder-open"></i> Portfolio</a>
+        <a href="#contact" class="btn btn-dark magnetic"><i class="fa-solid fa-envelope"></i> Contact</a>
+      </div>
+    </div>
+    <div class="hero-visual" data-aos="zoom-in" data-aos-delay="200">
+      <div class="hero-card" data-tilt data-tilt-max="12" data-tilt-glare data-tilt-max-glare="0.3">
+        <img id="heroPhoto" src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=600" alt="Profile" />
+      </div>
+      <div class="hero-badge hb-1"><i class="fa-solid fa-bolt"></i> Available</div>
+      <div class="hero-badge hb-2"><i class="fa-solid fa-code"></i> Frontend Dev</div>
+      <div class="hero-badge hb-3"><i class="fa-solid fa-star"></i> 5.0 Rating</div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== ABOUT =============== -->
+<section id="about">
+  <div class="container">
+    <span class="eyebrow" data-aos="fade-right">✦ About Me</span>
+    <h2 class="section-title" data-aos="fade-up">Kenali saya lebih dekat.</h2>
+    <div class="about-grid" style="margin-top:40px">
+      <div data-aos="flip-left">
+        <div class="about-photo" data-tilt data-tilt-max="8">
+          <img id="aboutPhoto" src="" alt="About" />
+          <span class="tag" id="aboutLocation">📍 Location</span>
+        </div>
+      </div>
+      <div>
+        <p data-aos="fade-up" id="aboutBio" style="font-size:1.1rem;color:#222"></p>
+        <div class="info-cards" id="statCards"></div>
+        <div class="timeline" id="timeline" data-aos="fade-up" data-aos-delay="200"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== SKILLS =============== -->
+<section id="skills">
+  <div class="container">
+    <span class="eyebrow" data-aos="fade-right">✦ Skills</span>
+    <h2 class="section-title" data-aos="fade-up">Keahlian teknis.</h2>
+    <p class="section-sub" data-aos="fade-up">Beberapa teknologi & tools yang sering saya gunakan.</p>
+    <div class="skills-grid">
+      <div class="skill-list" id="skillList"></div>
+      <div class="circular-grid" id="circularSkills"></div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== PORTFOLIO =============== -->
+<section id="portfolio">
+  <div class="container">
+    <span class="eyebrow" data-aos="fade-right">✦ Work</span>
+    <h2 class="section-title" data-aos="fade-up">Portfolio & Projects.</h2>
+    <p class="section-sub" data-aos="fade-up">Kumpulan proyek terbaik yang pernah dikerjakan.</p>
+    <div class="filter-bar" id="filterBar" data-aos="fade-up"></div>
+    <div class="portfolio-grid" id="portfolioGrid"></div>
+  </div>
+</section>
+
+<!-- =============== SERVICES =============== -->
+<section id="services">
+  <div class="container">
+    <span class="eyebrow" data-aos="fade-right">✦ Services</span>
+    <h2 class="section-title" data-aos="fade-up">Layanan yang saya tawarkan.</h2>
+    <p class="section-sub" data-aos="fade-up">Solusi end-to-end untuk kebutuhan digital bisnis Anda.</p>
+    <div class="services-grid" id="servicesGrid"></div>
+  </div>
+</section>
+
+<!-- =============== TESTIMONIALS =============== -->
+<section id="testimonials">
+  <div class="container">
+    <span class="eyebrow" data-aos="fade-right">✦ Reviews</span>
+    <h2 class="section-title" data-aos="fade-up">Apa kata mereka.</h2>
+    <div class="slider" data-aos="zoom-in-up" style="margin-top:30px">
+      <div class="slides" id="slides"></div>
+      <div class="dots" id="dots"></div>
+      <div class="slider-ctrl">
+        <button id="prevSlide" aria-label="Previous"><i class="fa-solid fa-arrow-left"></i></button>
+        <button id="nextSlide" aria-label="Next"><i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== CONTACT =============== -->
+<section id="contact">
+  <div class="container">
+    <span class="eyebrow" data-aos="fade-right">✦ Contact</span>
+    <h2 class="section-title" data-aos="fade-up">Punya proyek? Ayo bicara.</h2>
+    <div class="contact-grid" style="margin-top:30px">
+      <div class="contact-info" data-aos="fade-right">
+        <h3>Let's Connect</h3>
+        <p style="color:#ddd;font-size:.95rem">Terbuka untuk kolaborasi, freelance, atau sekadar ngobrol.</p>
+        <div id="contactInfoList"></div>
+      </div>
+      <form class="form" id="contactForm" data-aos="fade-left" novalidate>
+        <div>
+          <label for="cName">Nama</label>
+          <input type="text" id="cName" placeholder="Nama lengkap Anda" />
+          <div class="err" data-for="cName">Nama wajib diisi.</div>
+        </div>
+        <div>
+          <label for="cEmail">Email</label>
+          <input type="email" id="cEmail" placeholder="email@domain.com" />
+          <div class="err" data-for="cEmail">Email tidak valid.</div>
+        </div>
+        <div>
+          <label for="cMsg">Pesan</label>
+          <textarea id="cMsg" placeholder="Tulis pesan Anda..."></textarea>
+          <div class="err" data-for="cMsg">Pesan wajib diisi.</div>
+        </div>
+        <button type="submit" class="btn btn-red magnetic" style="align-self:flex-start"><i class="fa-solid fa-paper-plane"></i> Kirim Pesan</button>
+        <div class="form-msg" id="formMsg">✓ Terima kasih! Pesan Anda sudah terkirim.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- =============== FOOTER =============== -->
+<footer>
+  <div class="footer-inner">
+    <div class="social" id="socialList"></div>
+    <p>© <span id="year"></span> <span id="copyName">Your Name</span>. All rights reserved · Built with Melzz.</p>
+  </div>
+</footer>
+
+<!-- =============== BACK TO TOP =============== -->
+<button id="back-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<!-- =============== EXTERNAL LIBRARIES =============== -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"></script>
+
+<script>
+/* =====================================================
+   ============    SECTION: CONFIG    ==================
+===================================================== */
+const settings = {
+  theme: "neo-brutalism",
+  enableCursor: true,
+  enableTilt: true,
+  enableAOS: true,
+  enableGsap: true,
+  enableLenis: true,
+  enableTyping: true,
+  enableParticles: true,
+  enableBackToTop: true,
+  enableLoader: true,
+};
+
+/* =====================================================
+   ============    SECTION: DATA    ====================
+===================================================== */
+
+// Profil utama
+const profile = {
+  name: "Maulana Nur Jami",
+  nickname: "Jami",
+  bio: "Saya seorang Frontend Developer & UI Designer berbasis di Indonesia. Fokus pada pengalaman pengguna yang bersih, cepat, dan estetik. Mendesain antarmuka yang tidak hanya cantik tetapi juga fungsional.",
+  photo: "https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=600",
+  location: "Jakarta, Indonesia",
+  age: "15",
+  job: "Frontend Developer",
+  experience: "5+",
+  website: "https://maulana-nur-jami.netlify.app/",
+};
+
+// Typing phrases
+const typingPhrases = [
+  "I build modern websites.",
+  "I design beautiful interfaces.",
+  "I love clean code & pixels.",
+  "Available for freelance ✦",
+];
+
+// Portfolio — TAMBAHKAN OBJECT DI SINI UNTUK MENAMBAH CARD OTOMATIS
+const portfolioData = [
+  {
+    title: "Brutal Commerce",
+    description: "Platform e-commerce modern.",
+    image: "https://images.unsplash.com/photo-1522542550221-31fd19575a2d?w=800",
+    demo: "https://example.com",
+    github: "https://github.com",
+    category: "Website",
+    tech: ["HTML", "CSS", "JS", "GSAP"],
+  },
+  {
+    title: "Finance Dashboard",
+    description: "Dashboard analitik keuangan dengan chart real-time.",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800",
+    demo: "https://example.com",
+    github: "https://github.com",
+    category: "Dashboard",
+    tech: ["React", "TypeScript", "Recharts"],
+  },
+  {
+    title: "Studio Portfolio",
+    description: "Portfolio studio kreatif dengan micro-interaction.",
+    image: "https://images.unsplash.com/photo-1547658719-da2b51169166?w=800",
+    demo: "https://example.com",
+    github: "https://github.com",
+    category: "Website",
+    tech: ["Next.js", "GSAP", "Lenis"],
+  },
+  {
+    title: "Foodie Mobile App",
+    description: "Aplikasi mobile untuk pemesanan makanan.",
+    image: "https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?w=800",
+    demo: "https://example.com",
+    github: "https://github.com",
+    category: "Mobile App",
+    tech: ["React Native", "Expo"],
+  },
+  {
+    title: "Brand Identity — Nova",
+    description: "Identitas brand lengkap untuk startup teknologi.",
+    image: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=800",
+    demo: "https://example.com",
+    github: "https://github.com",
+    category: "Design",
+    tech: ["Figma", "Illustrator"],
+  },
+  {
+    title: "SaaS Landing",
+    description: "Landing page SaaS dengan konversi tinggi.",
+    image: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800",
+    demo: "https://example.com",
+    github: "https://github.com",
+    category: "Website",
+    tech: ["HTML", "CSS", "JS"],
+  },
+];
+
+// Skills — progress bar horizontal
+const skills = [
+  { name: "HTML / CSS", value: 98 },
+  { name: "JavaScript", value: 94 },
+  { name: "React / Next.js", value: 90 },
+  { name: "UI / UX Design", value: 88 },
+  { name: "GSAP / Motion", value: 85 },
+];
+
+// Circular skills
+const circularSkills = [
+  { name: "Figma", value: 92 },
+  { name: "TypeScript", value: 85 },
+  { name: "Tailwind", value: 95 },
+  { name: "Node.js", value: 78 },
+];
+
+// Services
+const services = [
+  { icon: "fa-solid fa-code", title: "Web Development", desc: "Website modern, cepat, dan SEO-friendly dengan stack terbaru." },
+  { icon: "fa-solid fa-pen-ruler", title: "UI/UX Design", desc: "Desain antarmuka intuitif yang berfokus pada pengalaman pengguna." },
+  { icon: "fa-solid fa-mobile-screen", title: "Mobile App", desc: "Aplikasi mobile responsive dengan performa native-like." },
+  { icon: "fa-solid fa-bezier-curve", title: "Motion & Interaction", desc: "Animasi halus & interaksi kreatif menggunakan GSAP." },
+  { icon: "fa-solid fa-magnifying-glass-chart", title: "SEO Optimization", desc: "Optimasi peringkat mesin pencari & performa Core Web Vitals." },
+  { icon: "fa-solid fa-headset", title: "Consulting", desc: "Konsultasi strategi digital & arsitektur produk." },
+];
+
+// Testimonials
+const testimonials = [
+  { name: "Sarah Wijaya", role: "CEO, Nova Studio", photo: "https://i.pravatar.cc/120?img=47", text: "Kerjaannya rapi, komunikatif, hasilnya melebihi ekspektasi. Definitely 5/5!" },
+  { name: "Budi Santoso", role: "Founder, Kopilogi", photo: "https://i.pravatar.cc/120?img=13", text: "Dari desain sampai deployment semuanya smooth. Highly recommended developer." },
+  { name: "Maya Sari", role: "PM, TechCorp", photo: "https://i.pravatar.cc/120?img=32", text: "Detail-oriented dan sangat paham UX. Website kami lebih cepat 3x lipat." },
+  { name: "Andi Setiawan", role: "Marketing Lead", photo: "https://i.pravatar.cc/120?img=51", text: "Kreatif, cepat, dan hasil akhirnya premium. Pasti kerja sama lagi." },
+];
+
+// Statistik
+const stats = [
+  { num: "50+", lbl: "Projects" },
+  { num: "5+", lbl: "Years" },
+  { num: "30+", lbl: "Clients" },
+];
+
+// Timeline pengalaman
+const timeline = [
+  { year: "2024 — Now", title: "Senior Frontend Engineer", place: "Freelance & Remote" },
+  { year: "2022 — 2024", title: "Frontend Developer", place: "Nova Studio" },
+  { year: "2020 — 2022", title: "UI Designer", place: "Kopilogi Agency" },
+  { year: "2019", title: "Bootcamp Fullstack", place: "Hacktiv8" },
+];
+
+// Sosmed
+const socialLinks = {
+  github: "https://github.com",
+  instagram: "https://instagram.com",
+  facebook: "https://facebook.com",
+  tiktok: "https://tiktok.com",
+  youtube: "https://youtube.com",
+  whatsapp: "https://wa.me/6281234567890",
+  email: "mailto:hello@example.com",
+  discord: "https://discord.com",
+};
+
+// Kontak info
+const contactInfo = [
+  { icon: "fa-solid fa-envelope", label: "hello@example.com" },
+  { icon: "fa-solid fa-phone", label: "+62 812 3456 7890" },
+  { icon: "fa-solid fa-location-dot", label: profile.location },
+];
+
+/* =====================================================
+   ============    SECTION: UTILITIES    ===============
+===================================================== */
+
+// Debounce utility
+const debounce = (fn, ms = 100) => {
+  let t;
+  return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); };
+};
+
+// Query helper
+const $ = (s, p = document) => p.querySelector(s);
+const $$ = (s, p = document) => [...p.querySelectorAll(s)];
+
+// Social icon mapping
+const socialIcons = {
+  github: "fa-brands fa-github",
+  instagram: "fa-brands fa-instagram",
+  facebook: "fa-brands fa-facebook",
+  tiktok: "fa-brands fa-tiktok",
+  youtube: "fa-brands fa-youtube",
+  whatsapp: "fa-brands fa-whatsapp",
+  email: "fa-solid fa-envelope",
+  discord: "fa-brands fa-discord",
+};
+
+/* =====================================================
+   ============    SECTION: RENDER    ==================
+===================================================== */
+
+// Isi profil hero + about
+function renderProfile() {
+  $("#heroName").textContent = profile.nickname || profile.name;
+  $("#heroBio").textContent = profile.bio;
+  $("#heroPhoto").src = profile.photo;
+  $("#aboutPhoto").src = profile.photo;
+  $("#aboutBio").textContent = profile.bio;
+  $("#aboutLocation").textContent = "📍 " + profile.location;
+  $("#copyName").textContent = profile.name;
+  $("#year").textContent = new Date().getFullYear();
+}
+
+// Statistik
+function renderStats() {
+  const el = $("#statCards");
+  el.innerHTML = stats.map((s, i) => `
+    <div class="info-card" data-aos="zoom-in" data-aos-delay="${i * 100}">
+      <div class="num">${s.num}</div>
+      <div class="lbl">${s.lbl}</div>
+    </div>`).join("");
+}
+
+// Timeline
+function renderTimeline() {
+  $("#timeline").innerHTML = timeline.map((t, i) => `
+    <div class="tl-item" data-aos="fade-left" data-aos-delay="${i * 100}">
+      <span class="tl-year">${t.year}</span>
+      <div class="tl-title">${t.title}</div>
+      <div style="font-size:14px;color:#555">${t.place}</div>
+    </div>`).join("");
+}
+
+// Skill bar
+function renderSkills() {
+  $("#skillList").innerHTML = skills.map((s, i) => `
+    <div class="skill" data-aos="fade-right" data-aos-delay="${i * 80}">
+      <div class="skill-head"><span>${s.name}</span><span>${s.value}%</span></div>
+      <div class="skill-bar"><div class="skill-fill" data-val="${s.value}"></div></div>
+    </div>`).join("");
+
+  $("#circularSkills").innerHTML = circularSkills.map((c, i) => `
+    <div class="circular" data-aos="zoom-in" data-aos-delay="${i * 100}">
+      <svg viewBox="0 0 100 100">
+        <circle class="bg-c" cx="50" cy="50" r="45"></circle>
+        <circle class="fg-c" cx="50" cy="50" r="45" data-val="${c.value}"></circle>
+      </svg>
+      <div class="num">${c.value}%</div>
+      <div class="lbl">${c.name}</div>
+    </div>`).join("");
+}
+
+// Trigger animasi bar setelah masuk viewport
+function animateSkillsOnView() {
+  const bars = $$(".skill-fill");
+  const circles = $$(".circular .fg-c");
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        if (el.classList.contains("skill-fill")) {
+          el.style.width = el.dataset.val + "%";
+        } else {
+          const v = +el.dataset.val;
+          el.style.strokeDashoffset = 283 - (283 * v) / 100;
+        }
+        io.unobserve(el);
+      }
+    });
+  }, { threshold: 0.4 });
+  bars.forEach(b => io.observe(b));
+  circles.forEach(c => io.observe(c));
+}
+
+// Portfolio + filter
+function renderPortfolio(filter = "All") {
+  const list = filter === "All" ? portfolioData : portfolioData.filter(p => p.category === filter);
+  $("#portfolioGrid").innerHTML = list.map((p, i) => `
+    <article class="port-card" data-tilt data-tilt-max="6" data-tilt-glare data-tilt-max-glare="0.15" data-aos="fade-up" data-aos-delay="${i * 80}">
+      <div class="port-img"><img loading="lazy" src="${p.image}" alt="${p.title}"/></div>
+      <div class="port-body">
+        <span class="port-cat">${p.category}</span>
+        <h3 class="port-title">${p.title}</h3>
+        <p class="port-desc">${p.description}</p>
+        <div class="port-tech">${p.tech.map(t => `<span>${t}</span>`).join("")}</div>
+        <div class="port-actions">
+          <a class="btn btn-primary magnetic" href="${p.demo}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
+          <a class="btn btn-dark magnetic" href="${p.github}" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Source</a>
+        </div>
+      </div>
+    </article>`).join("");
+  if (settings.enableTilt && window.VanillaTilt) VanillaTilt.init($$("#portfolioGrid [data-tilt]"));
+  if (window.AOS) AOS.refresh();
+}
+
+function renderFilters() {
+  const cats = ["All", ...new Set(portfolioData.map(p => p.category))];
+  $("#filterBar").innerHTML = cats.map((c, i) =>
+    `<button class="filter-btn magnetic ${i === 0 ? "active" : ""}" data-cat="${c}">${c}</button>`
+  ).join("");
+  $$("#filterBar .filter-btn").forEach(b => {
+    b.addEventListener("click", () => {
+      $$("#filterBar .filter-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      renderPortfolio(b.dataset.cat);
+    });
+  });
+}
+
+// Services
+function renderServices() {
+  $("#servicesGrid").innerHTML = services.map((s, i) => `
+    <div class="service-card magnetic" data-aos="flip-up" data-aos-delay="${i * 80}">
+      <div class="service-icon"><i class="${s.icon}"></i></div>
+      <h3>${s.title}</h3>
+      <p style="font-size:.95rem;color:#333">${s.desc}</p>
+    </div>`).join("");
+}
+
+// Testimonials
+let currentSlide = 0, slideTimer;
+function renderTestimonials() {
+  $("#slides").innerHTML = testimonials.map(t => `
+    <div class="slide">
+      <p class="quote">“${t.text}”</p>
+      <img src="${t.photo}" alt="${t.name}"/>
+      <div class="name">${t.name}</div>
+      <div class="role">${t.role}</div>
+    </div>`).join("");
+  $("#dots").innerHTML = testimonials.map((_, i) =>
+    `<span class="dot ${i === 0 ? "active" : ""}" data-i="${i}"></span>`
+  ).join("");
+  $$("#dots .dot").forEach(d => d.addEventListener("click", () => goSlide(+d.dataset.i)));
+}
+function goSlide(i) {
+  const total = testimonials.length;
+  currentSlide = (i + total) % total;
+  $("#slides").style.transform = `translateX(-${currentSlide * 100}%)`;
+  $$("#dots .dot").forEach((d, x) => d.classList.toggle("active", x === currentSlide));
+}
+function autoSlide() {
+  clearInterval(slideTimer);
+  slideTimer = setInterval(() => goSlide(currentSlide + 1), 5000);
+}
+
+// Sosial
+function renderSocial() {
+  $("#socialList").innerHTML = Object.entries(socialLinks)
+    .filter(([, v]) => v)
+    .map(([k, v]) => `<a href="${v}" target="_blank" rel="noopener" aria-label="${k}" class="magnetic"><i class="${socialIcons[k] || "fa-solid fa-link"}"></i></a>`)
+    .join("");
+}
+
+// Info kontak
+function renderContactInfo() {
+  $("#contactInfoList").innerHTML = contactInfo.map(c =>
+    `<div class="ci-item"><i class="${c.icon}"></i><span>${c.label}</span></div>`
+  ).join("");
+}
+
+/* =====================================================
+   ============    SECTION: ANIMATION    ===============
+===================================================== */
+
+// Preloader progress
+function runPreloader() {
+  if (!settings.enableLoader) { $("#preloader").remove(); return; }
+  let p = 0;
+  const fill = $("#preFill"), pct = $("#prePercent");
+  const iv = setInterval(() => {
+    p += Math.random() * 12 + 5;
+    if (p >= 100) { p = 100; clearInterval(iv); setTimeout(hidePreloader, 300); }
+    fill.style.width = p + "%";
+    pct.textContent = Math.floor(p) + "%";
+  }, 90);
+}
+function hidePreloader() {
+  const pre = $("#preloader");
+  pre.classList.add("hidden");
+  setTimeout(() => pre.remove(), 700);
+}
+
+// Typing effect
+function initTyping() {
+  if (!settings.enableTyping || !window.Typed) return;
+  new Typed("#typed", {
+    strings: typingPhrases,
+    typeSpeed: 55, backSpeed: 30, backDelay: 1500, loop: true, showCursor: true, cursorChar: "▍",
+  });
+}
+
+// Lenis smooth scroll
+let lenis;
+function initLenis() {
+  if (!settings.enableLenis || !window.Lenis) return;
+  lenis = new Lenis({ duration: 1.2, smoothWheel: true, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+  function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
+  requestAnimationFrame(raf);
+  if (window.ScrollTrigger) {
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+}
+
+// Custom cursor + magnetic
+function initCursor() {
+  if (!settings.enableCursor || window.matchMedia("(max-width:768px)").matches) return;
+  const c = $("#cursor"), d = $("#cursorDot"), ml = $("#mouseLight");
+  let cx = 0, cy = 0, tx = 0, ty = 0;
+  window.addEventListener("mousemove", e => {
+    tx = e.clientX; ty = e.clientY;
+    d.style.transform = `translate(${tx}px, ${ty}px) translate(-50%,-50%)`;
+    ml.style.left = tx + "px"; ml.style.top = ty + "px";
+    // parallax floating shapes
+    $$("[data-parallax]").forEach(el => {
+      const s = parseFloat(el.dataset.parallax);
+      el.style.transform = `translate(${(tx - innerWidth/2) * s}px, ${(ty - innerHeight/2) * s}px)`;
+    });
+  }, { passive: true });
+  function animate() {
+    cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18;
+    c.style.transform = `translate(${cx}px, ${cy}px) translate(-50%,-50%)`;
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+  // hover states
+  document.addEventListener("mouseover", e => {
+    if (e.target.closest("a,button,input,textarea,.dot,[data-tilt]")) c.classList.add("hovered");
+  });
+  document.addEventListener("mouseout", e => {
+    if (e.target.closest("a,button,input,textarea,.dot,[data-tilt]")) c.classList.remove("hovered");
+  });
+
+  // magnetic
+  $$(".magnetic").forEach(m => {
+    m.addEventListener("mousemove", e => {
+      const r = m.getBoundingClientRect();
+      const mx = e.clientX - r.left - r.width / 2;
+      const my = e.clientY - r.top - r.height / 2;
+      m.style.transform = `translate(${mx * 0.25}px, ${my * 0.25}px)`;
+    });
+    m.addEventListener("mouseleave", () => m.style.transform = "");
+  });
+}
+
+// GSAP entrance
+function initGsap() {
+  if (!settings.enableGsap || !window.gsap) return;
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.from(".hero h1", { y: 60, opacity: 0, duration: 1, ease: "power3.out" });
+  gsap.from(".hero-card", { scale: 0.7, rotation: -12, opacity: 0, duration: 1.2, delay: 0.4, ease: "back.out(1.6)" });
+  gsap.utils.toArray(".section-title").forEach(t => {
+    gsap.from(t, {
+      scrollTrigger: { trigger: t, start: "top 85%" },
+      y: 50, opacity: 0, duration: 0.9, ease: "power3.out"
+    });
+  });
+}
+
+/* =====================================================
+   ============    SECTION: EVENTS    ==================
+===================================================== */
+
+// Navbar behavior
+function initNav() {
+  const nav = $("#nav");
+  const links = $$(".nav-links a");
+  const burger = $("#navBurger");
+  const menu = $("#navLinks");
+
+  burger.addEventListener("click", () => menu.classList.toggle("open"));
+  links.forEach(a => a.addEventListener("click", () => menu.classList.remove("open")));
+
+  let lastY = window.scrollY;
+  window.addEventListener("scroll", () => {
+    const y = window.scrollY;
+    // scroll hide/show
+    if (y > lastY && y > 200) nav.classList.add("hidden");
+    else nav.classList.remove("hidden");
+    lastY = y;
+
+    // scroll progress
+    const h = document.documentElement.scrollHeight - innerHeight;
+    $("#scroll-progress").style.width = ((y / h) * 100) + "%";
+
+    // back to top
+    $("#back-top").classList.toggle("show", y > 500);
+
+    // active section
+    const sections = $$("section[id]");
+    let cur = "home";
+    sections.forEach(s => {
+      if (s.offsetTop - 150 <= y) cur = s.id;
+    });
+    links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "#" + cur));
+  }, { passive: true });
+
+  // smooth scroll (via lenis if available)
+  links.forEach(a => a.addEventListener("click", e => {
+    const href = a.getAttribute("href");
+    if (href.startsWith("#")) {
+      e.preventDefault();
+      const el = $(href);
+      if (!el) return;
+      if (lenis) lenis.scrollTo(el, { offset: -60 });
+      else el.scrollIntoView({ behavior: "smooth" });
+    }
+  }));
+}
+
+// Back to top
+function initBackTop() {
+  $("#back-top").addEventListener("click", () => {
+    if (lenis) lenis.scrollTo(0);
+    else window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
+// Ripple effect
+function initRipple() {
+  document.addEventListener("click", e => {
+    const btn = e.target.closest(".btn, .filter-btn");
+    if (!btn) return;
+    const r = btn.getBoundingClientRect();
+    const s = document.createElement("span");
+    s.className = "ripple";
+    const size = Math.max(r.width, r.height);
+    s.style.width = s.style.height = size + "px";
+    s.style.left = (e.clientX - r.left - size / 2) + "px";
+    s.style.top = (e.clientY - r.top - size / 2) + "px";
+    btn.appendChild(s);
+    setTimeout(() => s.remove(), 650);
+  });
+}
+
+// Contact form validasi
+function initForm() {
+  const form = $("#contactForm");
+  const showErr = (id, on) => {
+    const err = form.querySelector(`.err[data-for="${id}"]`);
+    if (err) err.classList.toggle("show", on);
+  };
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const name = $("#cName").value.trim();
+    const email = $("#cEmail").value.trim();
+    const msg = $("#cMsg").value.trim();
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    let ok = true;
+    if (!name) { showErr("cName", true); ok = false; } else showErr("cName", false);
+    if (!emailRe.test(email)) { showErr("cEmail", true); ok = false; } else showErr("cEmail", false);
+    if (!msg) { showErr("cMsg", true); ok = false; } else showErr("cMsg", false);
+    if (!ok) return;
+    const box = $("#formMsg");
+    box.classList.add("show");
+    form.reset();
+    setTimeout(() => box.classList.remove("show"), 4000);
+  });
+}
+
+// Testimonials nav
+function initSlider() {
+  $("#prevSlide").addEventListener("click", () => { goSlide(currentSlide - 1); autoSlide(); });
+  $("#nextSlide").addEventListener("click", () => { goSlide(currentSlide + 1); autoSlide(); });
+  autoSlide();
+}
+
+// Resize debounce → refresh AOS
+window.addEventListener("resize", debounce(() => { if (window.AOS) AOS.refresh(); }, 200), { passive: true });
+
+/* =====================================================
+   ============    SECTION: INIT    ====================
+===================================================== */
+document.addEventListener("DOMContentLoaded", () => {
+  runPreloader();
+
+  // Render semua konten dinamis
+  renderProfile();
+  renderStats();
+  renderTimeline();
+  renderSkills();
+  renderFilters();
+  renderPortfolio();
+  renderServices();
+  renderTestimonials();
+  renderSocial();
+  renderContactInfo();
+
+  // Aktivasi library
+  if (settings.enableAOS && window.AOS) AOS.init({ duration: 800, once: true, easing: "ease-out-cubic", offset: 60 });
+  if (settings.enableTilt && window.VanillaTilt) VanillaTilt.init($$("[data-tilt]"));
+  initTyping();
+  initLenis();
+  initGsap();
+
+  // Interaksi
+  initCursor();
+  initNav();
+  initBackTop();
+  initRipple();
+  initForm();
+  initSlider();
+  animateSkillsOnView();
+});
+</script>
+</body>
+</html>
